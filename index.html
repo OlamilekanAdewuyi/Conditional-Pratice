@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Functions Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <style>
+        body {
+            background: linear-gradient(to left, #e3f2fd, #ede7f6, #e3f2fd);
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        input,
+        select {
+            border-radius: 10px !important;
+        }
+
+        h1,
+        h3 {
+            color: #4a148c;
+        }
+
+        button {
+            border-radius: 10px;
+        }
+
+        .section-divider {
+            border-top: 2px solid #ddd;
+            margin: 30px 0;
+        }
+
+        .form-control:hover {
+            border-color: black;
+            box-shadow: 0 0 5px #e3f2fd(111, 66, 193, 0.5);
+        }
+
+        .form-control:focus {
+            border-color: black;
+            box-shadow: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container py-5">
+        <h1 class="text-center">Conditional Pratice</h1>
+        <div class="row justify-content-center">
+            <div class="col-lg-8 col-md-10 col-sm-12">
+                <div class="card p-4 bg-white">
+                    <div class="card-body">
+
+                        <!-- 1 -->
+                        <h1>Address Labels</h1>
+                        <input autofocus id="addressDisplay" type="text" class="form-control mb-2"
+                            placeholder="Enter your address here">
+                        <button class="btn btn-primary mb-3" onclick="convertAddress()">Convert</button>
+                        <div id="showResult" class="alert alert-light border">Converted address will appear here</div>
+                        <hr>
+
+                        <!-- 2 -->
+                        <h1>Extra Spaces</h1>
+                        <input autofocus type="text" id="studentsEssay" class="form-control mb-2"
+                            placeholder="Enter Student Essay">
+                        <button class="btn btn-success mb-3" onclick="removeExtraSpaces()">Clean</button>
+                        <div id="extraSpaces" class="alert alert-light border">Cleaned Essay will show here</div>
+                        <div class="section-divider"></div>
+
+                        <!-- 3 -->
+                        <h1>Even Number</h1>
+                        <input autofocus id="itemCount" type="number" class="form-control mb-2"
+                            placeholder="Enter number of items">
+                        <button class="btn btn-info mb-3" onclick="checkDiscount()">Check Discount</button>
+                        <div id="discount" class="alert alert-light border">Your result will appear here</div>
+                        <div class="section-divider"></div>
+
+                        <!-- 4 -->
+                        <h1>Temperature Categorizer</h1>
+                        <input autofocus id="temperatureInput" type="number" class="form-control mb-2"
+                            placeholder="Enter temperature (°C)">
+                        <button class="btn btn-warning mb-3" onclick="checkTemperature()">Check</button>
+                        <div id="temperatureResult" class="alert alert-light border">Temperature status will appear here
+                        </div>
+                        <div class="section-divider"></div>
+
+                        <!-- 5 -->
+                        <h3>Know your weight status</h3>
+                        <div class="row g-2 mb-2">
+                            <div class="col">
+                                <input autofocus type="number" placeholder="Height (in metres)" id="height"
+                                    class="form-control">
+                            </div>
+                            <div class="col">
+                                <input type="number" placeholder="Weight (in Kilograms)" id="weight"
+                                    class="form-control">
+                            </div>
+                        </div>
+                        <button class="btn btn-danger mb-3" onclick="checkBMI()">Check</button>
+                        <div id="bMI" class="alert alert-light border">Check your condition here</div>
+                        <div class="section-divider"></div>
+
+                        <!-- 6 -->
+
+
+                        <!-- 7 -->
+                        <h1>Luggage Weight Checker</h1>
+                        <input autofocus id="luggageWeight" type="number" class="form-control mb-2"
+                            placeholder="Enter luggage weight (kg)">
+                        <button class="btn btn-dark mb-3" onclick="checkLuggage()">Check Weight</button>
+                        <div id="showResultLuggage" class="alert alert-light border">Your luggage status will appear
+                            here</div>
+                        <div class="section-divider"></div>
+
+                        <!-- 8 -->
+                        <h1>Email</h1>
+                        <input autofocus id="emailInput" type="text" class="form-control mb-2"
+                            placeholder="Enter your OAU email">
+                        <button class="btn btn-secondary mb-3" onclick="checkEmail()">Check Email</button>
+                        <div id="showResultOAU" class="alert alert-light border">Result will appear here</div>
+                        <div class="section-divider"></div>
+
+                        <!-- 9 -->
+                        <h1>Student Grading System</h1>
+                        <input autofocus id="grade" type="number" class="form-control mb-2"
+                            placeholder="Enter student score (0 - 100)">
+                        <button class="btn btn-primary mb-3" onclick="checkGrade()">Check Grade</button>
+                        <div id="showResultGrading" class="alert alert-light border">Grade will appear here</div>
+                        <div class="section-divider"></div>
+
+
+                        <!-- 10 -->
+                        
+                            <h1>Supermarket Discount</h1>
+                            <input autofocus type="text" id="amount" placeholder="Enter Price (₦)" class="form-control mb-2">
+                            <button class="btn btn-dark mb-3" onclick="discountAmountCheck()">Calc</button>
+                            <div id="checkAmountDiscount" class="alert alert-light border">Discount</div>
+                            <div class="section-divider"></div>
+
+                     <!-- 11 -->
+                        <h1>Jamb Eligibility</h1>
+                        <div class="row g-2 mb-2">
+                            <div class="col-md-6">
+                                <input id="studentScore" type="number" class="form-control"
+                                    placeholder="Enter JAMB score">
+                            </div>
+                            <div class="col-md-6">
+                                <select id="courseChoice" class="form-select">
+                                    <option value="">Select Course</option>
+                                    <option value="Medicine">Medicine</option>
+                                    <option value="Engineering">Engineering</option>
+                                    <option value="Sciences">Sciences</option>
+                                    <option value="Arts">Arts</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button class="btn btn-success mb-3" onclick="checkJambEligibility()">Check Eligibility</button>
+                        <div id="showResultJamb" class="alert alert-light border">Eligibility result will appear here
+                        </div>
+                        <div class="section-divider"></div>
+
+                        <!-- 12 -->
+                        <h1>INEC Voter Eligibility Checker</h1>
+                        <input autofocus id="birthYear" type="number" class="form-control mb-2"
+                            placeholder="Enter your birth year">
+                        <button class="btn btn-info mb-3" onclick="checkEligibility()">Check Eligibility</button>
+                        <div id="showResultInec" class="alert alert-light border">Your voting eligibility will appear
+                            here</div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+        integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js"
+        integrity="sha384-G/EV+4j2dNv+tEPo3++6LCgdCROaejBqfUeNjuKAiuXbjrxilcCdDz6ZAVfHWe1Y"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>
+
+<script src="script.js"></script>
+
+</html>
