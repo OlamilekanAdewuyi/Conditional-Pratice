@@ -177,7 +177,7 @@ const checkEligibility = () => {
     } 
     else {
         const yearsLeft = 18 - age;
-        showResultInec. console.log("You're below 18. Not eligible");
-        console.log("Not eligible")
+        showResultInec.innerHTML = "You're below 18. Not eligible";
+        console.log("Not eligible. 'yearsLeft'" )
     }
 }
